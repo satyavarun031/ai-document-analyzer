@@ -1,0 +1,45 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: ai-document-analyzer
+  datasource:
+    url: jdbc:postgresql://localhost:5432/aidb
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    hikari:
+      maximum-pool-size: 10
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+gcp:
+  project-id: ${GCP_PROJECT_ID:your-gcp-project-id}
+  location: us-central1
+  access-token: ${GCP_ACCESS_TOKEN:}
+  embedding-model: textembedding-gecko@003
+  generation-model: gemini-1.5-pro
+
+rag:
+  top-k-chunks: 5
+  max-context-tokens: 4096
+
+jwt:
+  secret: ${JWT_SECRET:change-me-in-production}
+  expiration-ms: 86400000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+logging:
+  level:
+    com.satya.ai: INFO

@@ -1,0 +1,20 @@
+version: '3.8'
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: aidb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports: ["5432:5432"]
+
+  app:
+    build: backend/.
+    ports: ["8083:8083"]
+    depends_on: [postgres]
+    environment:
+      DB_USERNAME: postgres
+      DB_PASSWORD: postgres
+      GCP_PROJECT_ID: ${GCP_PROJECT_ID}
+      GCP_ACCESS_TOKEN: ${GCP_ACCESS_TOKEN}
+      JWT_SECRET: change-me-in-production
